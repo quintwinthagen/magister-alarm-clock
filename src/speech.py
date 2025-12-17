@@ -12,7 +12,6 @@ from pydub import AudioSegment
 with redirect_stdout(None):
     from pygame import mixer
 
-openai.api_key = "nah"
 
 class SpeechManager:
 
