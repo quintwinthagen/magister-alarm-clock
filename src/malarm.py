@@ -42,7 +42,7 @@ class Malarm:
         self.RUNNING = False
         self.pin = pin
         self.audio_path = audio_path
-        self.TRAVEL_T, self.PREP_T, self.PRIME_T = [dt.timedelta(seconds=i) for i in times]
+        self.TRAVEL_T, self.PREP_T = [dt.timedelta(seconds=i) for i in times]
         self.driver = None
         self.status = MalarmStatus.Running
 
@@ -97,6 +97,8 @@ class Malarm:
             m_opt = webdriver.ChromeOptions()
             m_opt.add_argument("--window-position=0,0")
             m_opt.add_argument("--window-size=1080,1080")
+            m_opt.add_argument("--no-sandbox")
+            m_opt.add_argument("--disable-dev-shm-usage")
             self.driver = webdriver.Chrome(options=m_opt)
 
             self.log.info("Starting webscrape")
@@ -212,23 +214,23 @@ class Malarm:
 
         times = ["08:30 - 09:20",
                  "09:20 - 10:10",
-                 "10:10 - 11:00",
+                 "10:30 - 11:20",
                  "11:20 - 12:10",
-                 "12:10 - 13:00",
+                 "12:40 - 13:30",
                  "13:30 - 14:20",
-                 "14:20 - 15:10",
-                 "15:10 - 16:00",
-                 "16:10 - 17:00"]
+                 "14:40 - 15:30",
+                 "15:30 - 16:20",
+                 "16:20 - 17:10"]
 
         times_short = ["08:30 - 09:10",
                        "09:10 - 09:50",
-                       "09:50 - 10:30",
+                       "10:10 - 10:50",
                        "10:50 - 11:30",
-                       "11:30 - 12:10",
-                       "12:10 - 12:50",
-                       "13:20 - 14:00",
-                       "14:00 - 14:40",
-                       "14:40 - 15:20"]
+                       "12:00 - 12:40",
+                       "12:40 - 13:20",
+                       "13:40 - 14:20",
+                       "14:20 - 15:00",
+                       "15:00 - 15:40"]
 
         return times_short[amount - 1] if short else times[amount - 1]
 

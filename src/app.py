@@ -99,6 +99,6 @@ def out_json():
 
 if __name__ == "__main__":
     global m, dispatcher
-    malarm = Malarm((1800, 3000, 1200), "../audio-files/alarm_sound.mp3", 10)
+    malarm = Malarm((30*60, 60*60), "../audio-files/alarm_sound.mp3", 10)
     dispatcher = EventDispatcher()
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0",port=80, debug=True)

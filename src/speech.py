@@ -1,6 +1,7 @@
 import time
 import datetime as dt
 import json
+import openai
 from io import BytesIO
 from os import path, system, mkdir
 from contextlib import redirect_stdout
@@ -11,6 +12,7 @@ from pydub import AudioSegment
 with redirect_stdout(None):
     from pygame import mixer
 
+openai.api_key = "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"
 
 class SpeechManager:
 
@@ -44,7 +46,23 @@ class SpeechManager:
 
 
     def play_good_morning(self):
-        self.play_reg("Een hele goede morgen Kwint") #Quint is not pronounced correctly, so Kwint works better
+        self.play_reg("Een goede morgen zonder zorgen, hier even een inspirerende quote.")
+        # self.play_reg("Een hele goede morgen Kwint") #Quint is not pronounced correctly, so Kwint works better
+
+    def play_inspirational_quote(self):
+        try:
+            completions = openai.Completion.create(
+                    engine="text-davinci-003",
+                    temperature=0.9,
+                    prompt="Generate an inspiring quote to start the day with",
+                    max_tokens=100,
+                    n=1,
+                    stop=None,
+                )
+        except:
+            self.play_reg("Error occured when fetching quote", lang="en")
+        quote = completions.choices[0].text.strip()
+        self.play_misc(quote, language="en")
 
 
     def play_bye(self):
@@ -80,7 +98,4 @@ class SpeechManager:
 
 if __name__ == "__main__":
     sm = SpeechManager(cache_folder="../speech_cache")
-    sm.play_good_morning()
-    sm.play_reg("Dit is een test. Dit bericht word opgeslagen voor later gebruik")
-    sm.play_misc("Dit is ook een test. Dit bericht wordt niet opgeslagen")
-    print(json.dumps(sm.get_cache(), indent=4, sort_keys=True))
+    sm.play_inspirational_quote()
